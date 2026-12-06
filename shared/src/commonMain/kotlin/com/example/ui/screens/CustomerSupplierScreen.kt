@@ -772,9 +772,9 @@ private fun openingAmount(total: Double, name: String, type: String, transaction
     val fromTransactions = transactions
         .filter { tx ->
             tx.type == type && (
-                    tx.customerOrSupplierName.trim() == name.trim() ||
-                            (key.isNotEmpty() && NameMatcher.normalize(tx.customerOrSupplierName) == key)
-                    )
+                tx.customerOrSupplierName.trim() == name.trim() ||
+                    (key.isNotEmpty() && NameMatcher.normalize(tx.customerOrSupplierName) == key)
+                )
         }
         .sumOf { it.amount }
     return (total - fromTransactions).coerceAtLeast(0.0)
